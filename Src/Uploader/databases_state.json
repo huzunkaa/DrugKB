@@ -1,0 +1,18 @@
+{
+    "UniProt": {
+        "last_modified": "Wed, 18 Jun 2025 23:00:00 GMT",
+        "content_length": "925893980"
+    },
+    "KEGG": {
+        "last_modified": null,
+        "content_length": null
+    },
+    "Ensembl": {
+        "last_modified": "Thu, 15 Feb 2024 21:36:18 GMT",
+        "content_length": "23111086"
+    },
+    "bindingDB": {
+        "last_modified": "Mon, 06 Oct 2025 09:38:06 GMT",
+        "content_length": null
+    }
+}
