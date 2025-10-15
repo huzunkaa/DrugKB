@@ -1,8 +1,7 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
-# @Time    : 2022/10/14 10:00
-# @Author  : ouyangxike
-# @FileName: ConfigParser.py
+# @Time    : 2025/10/15
+# @Author  : huzunkai
 # @Software: PyCharm
 import configparser
 import os.path

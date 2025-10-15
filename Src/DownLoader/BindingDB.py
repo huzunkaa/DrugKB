@@ -1,7 +1,8 @@
-# @Author : gaoqingshan
-# @Time   : 2023/10/8 17:33
-# @Email  : 519546702@qq.com
-# @function: This class downloads TSV files from the bindingdb database
+#!/usr/bin/python3
+# -*- coding: utf-8 -*-
+# @Time    : 2025/10/15
+# @Author  : huzunkai
+# @Software: PyCharm
 
 import configparser
 import re
