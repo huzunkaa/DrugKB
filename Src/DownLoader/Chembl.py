@@ -47,15 +47,45 @@ def find_max_chembl(text):
 
 
 class ChEMBLDownloader:
+    """
+        ChEMBL数据库下载器类，用于从配置的URL下载数据文件、解压并处理文件，最终获取目标数据
+
+        主要功能：
+        - 多线程下载指定URL的文件
+        - 解压下载的tar.gz压缩文件
+        - 提取并移动目标数据文件，清理临时文件
+        """
     def __init__(self, config):
+        """
+                初始化ChEMBLDownloader实例
+
+                参数：
+                    config: 配置对象，包含下载链接、保存路径等配置信息（如source_url_1, data_path_1等）
+                """
         self.config = config
         self.downloadKit = DownloadKit()
 
     def extract_tar_gz(self, tar_path: Path):
+        """
+                解压tar.gz格式的压缩文件到其所在的目录
+
+                参数：
+                    tar_path: Path对象，指向需要解压的tar.gz文件路径
+                """
+        # 以读模式打开tar.gz文件，解压全部内容到该文件的父目录
         with tarfile.open(tar_path, 'r:gz') as tar_ref:
             tar_ref.extractall(tar_path.parent)
 
     def start(self):
+        """
+                启动下载流程的主方法：
+                1. 从配置中获取所有下载链接和对应保存路径
+                2. 多线程下载文件
+                3. 解压所有下载的压缩文件
+                4. 提取目标数据文件并清理临时文件
+                """
+        # 从配置中获取下载链接列表：
+        # 根据source_url_num配置的数量，读取source_url_1, source_url_2...source_url_n
         urls = [self.config.get(f'source_url_{i}') for i in range(1, int(self.config.get('source_url_num')) + 1)]
         data_paths = [Path(self.config.get(f'data_path_{i}')) for i in range(1, int(self.config.get('data_path_num')) + 1)]
         # overwrite the file if exists
